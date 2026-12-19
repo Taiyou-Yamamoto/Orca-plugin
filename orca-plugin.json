@@ -1,0 +1,32 @@
+{
+  "manifestVersion": 2,
+  "id": "priority-panel",
+  "name": "Priority Panel",
+  "version": "0.1.0",
+  "description": "Colors and sorts workspaces by priority.",
+  "engines": {
+    "orca": ">=1.4.248"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "priority-panel",
+        "title": "Priority Panel",
+        "icon": "blocks",
+        "entry": "src/panel.tsx",
+        "ui": "components"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "workspace:read"
+    },
+    {
+      "kind": "workspace:write"
+    }
+  ]
+}
