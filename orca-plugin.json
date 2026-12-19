@@ -3,12 +3,13 @@
   "id": "priority-panel",
   "name": "Priority Panel",
   "version": "0.1.0",
-  "description": "A sidebar panel built from Orca components.",
+  "description": "Colors and sorts workspaces by priority.",
   "engines": {
-    "orca": ">=1.4.246"
+    "orca": ">=1.4.248"
   },
-  "execution": "sandboxed-ui",
+  "execution": "trusted-worker",
   "pluginApi": 1,
+  "main": "src/worker.ts",
   "contributes": {
     "panels": [
       {
@@ -19,5 +20,13 @@
         "ui": "components"
       }
     ]
-  }
+  },
+  "capabilities": [
+    {
+      "kind": "workspace:read"
+    },
+    {
+      "kind": "workspace:write"
+    }
+  ]
 }
